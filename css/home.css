@@ -1,0 +1,288 @@
+/* ---------------- Reset ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.sleep{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth{
+    max-height: 450px;
+    max-width: 500px;
+    display: block;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1a1a1a;
+    text-align: center;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+.auth * {
+    margin: 9px;
+}
+
+.inp{
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      position: relative;
+      left: -10px;
+      font-size: 14px;
+}
+
+input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+input,button{
+    width:200px;
+    height: 40px;
+}
+
+.inactive{
+    display: none;
+}
+
+/* ---------------- Body ---------------- */
+body{
+    background: #E1E1E1; /* light minimal background */
+    color: #1a1a1a;
+    min-height: 100vh;
+}
+
+/* ---------------- Header ---------------- */
+header {
+    text-align: center;
+    padding: 5rem 1rem 3rem 1rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ---------------- Grid Container ---------------- */
+.grid-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ---------------- Grid Items ---------------- */
+.grid-item {
+    position: relative; /* for shine effect */
+    overflow: hidden;
+    background: #ffffff;
+    color: #1a1a1a;
+    padding: 1.8rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* Lift + subtle tint on hover */
+.grid-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    background: #f0f4f8;
+}
+
+/* ---------------- Shine Effect ---------------- */
+.grid-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* Activate shine on hover */
+.grid-item:hover::before {
+    opacity: 1;
+    animation: shine 1.2s linear infinite;
+}
+
+.top{
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.btns{
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    margin:1rem;
+    z-index: 10;
+}
+
+img{
+    margin:auto;
+}
+/*
+.user {
+    position: relative; 
+    overflow: hidden;
+    background: #ffffff;
+    color: #1a1a1a;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    width: 40px;
+    height:40px;
+    margin:8px;
+    padding: 5px;
+    margin-left:auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+}*/
+
+.top_btn {
+    position: relative; /* for shine effect */
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a1a;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    width: 40px;
+    height:40px;
+    margin:8px;
+    padding: 5px;
+    margin-left:auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+}
+/*.user:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    background: #f0f4f8;
+}*/
+
+.top_btn:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    background: #f0f4f8;
+}
+
+
+/* Keyframes for shine sweep */
+@keyframes shine {
+    0% {
+        left: -75%;
+    }
+    100% {
+        left: 125%;
+    }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .grid-item {
+        font-size: 1rem;
+        padding: 1.5rem 1rem;
+    }
+
+    /*.auth{
+    height: 45vh;
+    width: 30vw;
+    }*/
+}
+
+/* ---------------- Chart Section ---------------- */
+.chart-section {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    background: black;
+    /*
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);*/
+    height: 975px;
+}
+
+/* ===== Overview Section Only ===== */
+
+.overview-chart {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.overview-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.overview-summary p {
+    margin: 0;
+}
+
+.overview-controls {
+    margin-bottom: 12px;
+}
+
+.overview-controls select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+canvas {
+    width: 100%;
+    height: 375px;
+}
+
+
+
+.chart-section h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+

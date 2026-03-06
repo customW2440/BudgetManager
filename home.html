@@ -1,0 +1,145 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Budget Manager</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="active">
+    <div class="top">
+        <div class="btns">
+        <div class="top_btn" id="profile">
+            <img src="heroicons\src\24\outline\user.svg">
+        </div>
+        <div class="top_btn" id="settings">
+            <img src="heroicons\src\24\outline\cog-6-tooth.svg">
+        </div>
+        <div class="top_btn" id="logout">
+            <img src="heroicons\src\24\outline\arrow-uturn-right.svg">
+        </div>
+        
+        </div>
+    </div>
+    <header>
+        <h1 id="welcome-heading">Hello, <span id="username">User</span></h1>
+        <h1 id="welcome-heading">Welcome to Budget Manager</h1>
+    </header>
+
+    <main>
+        <div class="grid-links">
+            <a href="status.html" class="grid-item">status</a>
+            <a href="budgeting.html" class="grid-item">Budgeting</a>
+            <a href="history.html" class="grid-item">History</a>
+            <a href="preferences.html" class="grid-item">preferences</a>
+        </div>
+    </main>
+    <div class="overview-chart">
+        <section class="chart-section">
+            <h2>Overview</h2>
+            <canvas id="moneyChart"></canvas>
+        </section>
+    </div>
+    </div>
+    <div class="inactive">
+        <div class="auth">
+        <form id="unlock" class="active" method="xxx" action="xxx">
+        <h2>Enter Password</h2>
+        <input type="password" name="loginPassword" class="inp" placeholder="Password" required><br>
+        <input type="submit" value="unlock">
+        <p>forgot the password?<a href="###" id="###">click here</a></p>
+        </form>
+        </div>
+    </div>
+    <script src="charts/dist/chart.umd.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
+-->
+<?php
+declare(strict_types=1);
+session_start();
+
+/*
+  If you already have auth helpers, replace this with:
+  require __DIR__ . "/auth.php";
+  require_login();
+*/
+
+// Example: redirect if not logged in
+if (!isset($_SESSION["user"])) {
+    header("Location: login.php");
+    exit;
+}
+
+// Pull username from session (fallbacks included)
+$username = $_SESSION["user"]["username"] ?? $_SESSION["username"] ?? "User";
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Budget Manager</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="active">
+        <div class="top">
+            <div class="btns">
+                <div class="top_btn" id="profile" title="Profile">
+                    <img src="heroicons/src/24/outline/user.svg" alt="Profile">
+                </div>
+                <div class="top_btn" id="settings" title="Settings">
+                    <img src="heroicons/src/24/outline/cog-6-tooth.svg" alt="Settings">
+                </div>
+
+                <!-- Logout should be a POST for safety -->
+                <form method="post" action="logout.php" style="margin:0;">
+                    <button class="top_btn" id="logout" type="submit" title="Logout">
+                        <img src="heroicons/src/24/outline/arrow-uturn-right.svg" alt="Logout">
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <header>
+            <h1 id="welcome-heading">Hello, <span id="username"><?= htmlspecialchars($username, ENT_QUOTES, "UTF-8") ?></span></h1>
+            <h1 id="welcome-heading">Welcome to Budget Manager</h1>
+        </header>
+
+        <main>
+            <div class="grid-links">
+                <a href="status.php" class="grid-item">status</a>
+                <a href="budgeting.php" class="grid-item">Budgeting</a>
+                <a href="history.php" class="grid-item">History</a>
+                <a href="preferences.php" class="grid-item">preferences</a>
+            </div>
+        </main>
+
+        <div class="overview-chart">
+            <section class="chart-section">
+                <h2>Overview</h2>
+                <canvas id="moneyChart"></canvas>
+            </section>
+        </div>
+    </div>
+
+    <!-- Lock/Unlock panel -->
+    <div class="inactive">
+        <div class="auth">
+            <!-- You can post this to unlock.php later -->
+            <form id="unlock" class="active" method="post" action="unlock.php">
+                <h2>Enter Password</h2>
+                <input type="password" name="loginPassword" class="inp" placeholder="Password" required><br>
+                <input type="submit" value="unlock">
+                <p>forgot the password? <a href="#" id="forgot-link">click here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="charts/dist/chart.umd.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
